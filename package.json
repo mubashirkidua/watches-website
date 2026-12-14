@@ -1,0 +1,23 @@
+{
+  "name": "ocean-watches",
+  "version": "1.0.0",
+  "description": "The Ocean Watches - luxury watch store (frontend + API + admin)",
+  "type": "module",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "build": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); for (const d of ['server','server/lib','server/routes','admin','assets/js']) for (const f of fs.readdirSync(d)) if (f.endsWith('.js')) execFileSync(process.execPath, ['--check', d + '/' + f], { stdio: 'inherit' }); })\"",
+    "lint": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); for (const d of ['server','server/lib','server/routes','admin','assets/js']) for (const f of fs.readdirSync(d)) if (f.endsWith('.js')) execFileSync(process.execPath, ['--check', d + '/' + f], { stdio: 'inherit' }); })\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.5"
+  }
+}
